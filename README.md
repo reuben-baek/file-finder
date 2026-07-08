@@ -9,6 +9,31 @@
 - Python 3 (표준 라이브러리만 사용, 별도 설치 불필요)
 - macOS (한글 파일명 NFD/NFC 정규화 처리 포함)
 
+## 설치
+
+`file-finder` 명령으로 어디서든 실행되게 하려면, 실행 파일을 `PATH`에 있는
+디렉터리에 심볼릭 링크로 걸어 둔다. (심볼릭 링크라 저장소 코드를 수정하면 자동 반영됨)
+
+```bash
+# 1) 저장소를 받는다
+git clone https://github.com/reuben-baek/file-finder.git
+cd file-finder
+
+# 2) 실행 권한을 준다
+chmod +x file_finder.py
+
+# 3) PATH에 있는 디렉터리에 심볼릭 링크를 건다
+#    (~/.local/bin 이 PATH에 없다면 아래 export 줄을 ~/.zshrc 에 추가)
+mkdir -p ~/.local/bin
+ln -sf "$(pwd)/file_finder.py" ~/.local/bin/file-finder
+# echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc
+
+# 4) 확인
+file-finder --help
+```
+
+이제 어느 폴더에서든 `file-finder` 명령을 쓸 수 있다.
+
 ## 사용법
 
 두 단계로 동작한다: 먼저 색인을 만들고(`index`), 색인에서 검색한다(`search`).
