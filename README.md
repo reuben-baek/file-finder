@@ -102,3 +102,7 @@ alias ff='python3 /path/to/file-finder/file_finder.py'
 - **수정 날짜 필터** (최근 N일 이내 — `mtime` 활용)
 - **파일 내용 검색** (텍스트 파일 내부 grep)
 - **증분 색인** (변경분만 갱신)
+
+## 라이선스
+
+[MIT](LICENSE)
